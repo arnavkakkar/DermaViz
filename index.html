@@ -2,238 +2,547 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DermaViz — Coming Soon</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --black: #0a0a0a;
-      --white: #ffffff;
-      --mint: #cfe8d5;
-      --mauve: #e6c3d1;
-      --accent: #ff4d4d;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Inter', sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      background: url("image.png") no-repeat center center/cover;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--white);
-      position: relative;
-      padding: 20px;
-    }
-
-    /* overlay */
-    body::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        rgba(10, 10, 10, 0.52),
-        rgba(10, 10, 10, 0.64)
-      );
-      z-index: 0;
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      max-width: 600px;
-      width: 100%;
-      padding: 30px 20px;
-      backdrop-filter: blur(6px);
-    }
-
-    .logo {
-      font-size: 52px;
-      font-weight: 700;
-      color: var(--mint);
-      letter-spacing: -1px;
-    }
-
-    .logo span {
-      color: var(--accent);
-    }
-
-    .tagline {
-      margin-top: 8px;
-      font-size: 12px;
-      color: #ccc;
-      letter-spacing: 2px;
-    }
-
-    h1 {
-      margin-top: 30px;
-      font-size: 34px;
-      font-weight: 600;
-    }
-
-    p {
-      margin-top: 8px;
-      font-size: 14px;
-      color: #bbb;
-    }
-
-    .email-box {
-      margin-top: 25px;
-      display: flex;
-      width: 100%;
-    }
-
-    input {
-      flex: 1;
-      padding: 12px;
-      border: none;
-      outline: none;
-      border-radius: 6px 0 0 6px;
-      background: rgba(255,255,255,0.1);
-      color: white;
-      font-size: 14px;
-    }
-
-    input::placeholder {
-      color: #ddd;
-    }
-
-    button {
-      padding: 12px 16px;
-      border: none;
-      background: var(--mauve);
-      color: black;
-      font-weight: 600;
-      cursor: pointer;
-      border-radius: 0 6px 6px 0;
-      transition: 0.3s;
-      font-size: 14px;
-    }
-
-    button:hover {
-      background: var(--mint);
-    }
-
-    #success-msg {
-      display: none;
-      margin-top: 10px;
-      color: var(--mint);
-      font-size: 13px;
-    }
-
-    .footer {
-      margin-top: 30px;
-      font-size: 11px;
-      color: #aaa;
-    }
-
-    .glow {
-      position: absolute;
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(230,195,209,0.25), transparent);
-      filter: blur(80px);
-      top: 10%;
-      left: 20%;
-      z-index: 0;
-    }
-
-    /* 📱 MOBILE SPECIFIC TWEAKS */
-    @media (max-width: 480px) {
-      .logo {
-        font-size: 40px;
-      }
-
-      h1 {
-        font-size: 28px;
-      }
-
-      .email-box {
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      input {
-        border-radius: 6px;
-      }
-
-      button {
-        border-radius: 6px;
-        width: 100%;
-      }
-    }
-
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DermaViz — Visible Skin Science | dermaviz.in</title>
+  <meta name="description" content="DermaViz clinical facial serums formulated for Indian skin. Shop 15% Vitamin C Brightening Serum and 10% Niacinamide + 2% Zinc Oil-Control Serum on Amazon.in." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
-
-  <div class="glow"></div>
-
-  <div class="container">
-    
-    <div class="logo">
-      DermaViz<span>.</span>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span>Clean Clinical Skincare • Made in India</span>
+      <span class="dot">•</span>
+      <span>Fragrance, Paraben, Sulphate &amp; Mineral Oil Free</span>
+      <span class="dot">•</span>
+      <a href="#products">Shop Official DermaViz Serums on Amazon.in →</a>
     </div>
-
-    <div class="tagline">
-      VISIBLE SKIN SCIENCE
-    </div>
-
-    <h1>See you soon</h1>
-    <p>Something Luxurious is on the Horizon.</p>
-    <p>We are crafting an extraordinary skincare experience.</p>
-
-    <form class="email-box" action="https://formspree.io/f/mqegggyq" method="POST">
-      <input 
-        type="email" 
-        name="email" 
-        placeholder="Enter your email" 
-        required
-      />
-      <button type="submit">Notify Me</button>
-    </form>
-
-    <p id="success-msg">You're on the list ✨</p>
-
-    <div class="footer">
-      © 2026 DermaViz. All rights reserved.
-    </div>
-
   </div>
 
-  <script>
-    const form = document.querySelector("form");
-    const msg = document.getElementById("success-msg");
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-logo" aria-label="DermaViz — Visible Skin Science Home">
+        <img src="assets/images/dermaviz-logo.png" alt="DermaViz — Visible Skin Science" class="brand-logo-img" />
+      </a>
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#products">Serums</a>
+        <a href="#finder">Skin Finder</a>
+        <a href="#routine">AM / PM Routine</a>
+        <a href="#compare">Compare</a>
+        <a href="#safety">Safety &amp; FAQ</a>
+      </nav>
 
-      const data = new FormData(form);
+      <div class="nav-actions">
+        <a href="#products" class="btn btn-primary btn-sm">Shop Serums</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
 
-      const response = await fetch(form.action, {
-        method: form.method,
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      });
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#products">Serums</a>
+      <a href="#finder">Skin Finder</a>
+      <a href="#routine">AM / PM Routine</a>
+      <a href="#compare">Compare</a>
+      <a href="#safety">Safety &amp; FAQ</a>
+      <a href="#products" class="btn btn-primary">Shop on Amazon.in</a>
+    </div>
+  </header>
 
-      if (response.ok) {
-        form.reset();
-        msg.style.display = "block";
-      } else {
-        alert("Something went wrong. Please try again.");
-      }
-    });
-  </script>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            <span>Visible Skin Science • Dermatologist Tested</span>
+          </div>
+          <h1>Targeted Serums.<br /><em>Visible Radiance &amp; Clarity.</em></h1>
+          <p class="hero-subtitle">
+            Formulated without artificial fragrances, parabens, sulfates, or mineral oil.
+            Two focused, high-efficacy 30 ml daily serums designed to brighten dark spots
+            and balance oily, acne-prone skin.
+          </p>
 
+          <div class="hero-cta-group">
+            <a href="#products" class="btn btn-primary btn-lg">Explore Our 2 Serums</a>
+            <a href="#finder" class="btn btn-outline btn-lg">Find Your Match</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>0%</strong>
+              <span>Fragrance, Parabens &amp; Sulphates</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <strong>100%</strong>
+              <span>Cruelty-Free &amp; Unscented</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card-stack">
+            <a href="#vitc" class="hero-product-card vitc-tint">
+              <div class="hero-card-badge badge-amber">Brightening • 15%</div>
+              <img src="assets/images/vitc/main.jpg" alt="DermaViz 15% Vitamin C Face Serum 30 ml" />
+              <div class="hero-card-meta">
+                <h3>15% Vitamin C Serum</h3>
+                <p>Dark Spots, Glow &amp; Collagen</p>
+                <div class="hero-price-row">
+                  <span class="off">30 ml • Available on Amazon.in →</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="#niacinamide" class="hero-product-card nia-tint">
+              <div class="hero-card-badge badge-teal">Oil Control • 10% + 2%</div>
+              <img src="assets/images/niacinamide/main.jpg" alt="DermaViz 10% Niacinamide + Zinc 2% Face Serum 30 ml" />
+              <div class="hero-card-meta">
+                <h3>10% Niacinamide + Zinc 2%</h3>
+                <p>Acne, Oil &amp; Shine Control</p>
+                <div class="hero-price-row">
+                  <span class="off">30 ml • Available on Amazon.in →</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clean Formula Trust Strip -->
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <span class="trust-icon">✦</span>
+          <div>
+            <strong>Artificial Fragrance-Free</strong>
+            <span>Unscented, gentle daily care</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">✦</span>
+          <div>
+            <strong>Paraben &amp; Sulphate Free</strong>
+            <span>No harsh stripping agents</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">✦</span>
+          <div>
+            <strong>Mineral Oil Free</strong>
+            <span>Lightweight &amp; non-greasy</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">✦</span>
+          <div>
+            <strong>Cruelty-Free</strong>
+            <span>Ethical formulation standards</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">✦</span>
+          <div>
+            <strong>Made in India</strong>
+            <span>Crafted for Indian climate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Skin Concern Finder -->
+    <section class="finder-section" id="finder">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-tag">Personalized Selection</span>
+          <h2>Which DermaViz Serum Fits Your Skin?</h2>
+          <p>Select your primary skin concern to see the recommended formula and how to use it.</p>
+        </div>
+
+        <div class="finder-tabs" role="tablist" aria-label="Skin Concerns">
+          <button class="finder-tab active" data-concern="brightening" role="tab" aria-selected="true">
+            Dullness, Dark Spots &amp; Uneven Tone
+          </button>
+          <button class="finder-tab" data-concern="oil" role="tab" aria-selected="false">
+            Excess Oil, Shine &amp; Acne Marks
+          </button>
+          <button class="finder-tab" data-concern="both" role="tab" aria-selected="false">
+            Both (Complete AM + PM Routine)
+          </button>
+        </div>
+
+        <div class="finder-result" id="finderResult">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Products Showcase -->
+    <section class="products-section" id="products">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Our Formulations</span>
+          <h2>Two Focused Clinical Serums</h2>
+          <p>Available now with fast delivery via Amazon.in.</p>
+        </div>
+
+        <!-- Product 1: Vitamin C -->
+        <article class="product-showcase" id="vitc">
+          <div class="product-gallery">
+            <div class="main-image-wrap vitc-bg">
+              <img id="vitcMainImg" src="assets/images/vitc/main.jpg" alt="DermaViz 15% Vitamin C Face Serum" />
+              <video id="vitcVideo" class="product-video hidden" controls playsinline poster="assets/images/vitc/video-poster.jpg"></video>
+              <audio id="vitcAudio" src="assets/audio/vitc-voiceover.m4a" preload="auto"></audio>
+            </div>
+            <div class="thumb-row" data-product="vitc">
+              <button class="thumb active" data-type="image" data-src="assets/images/vitc/main.jpg" aria-label="Vitamin C Serum view 1">
+                <img src="assets/images/vitc/main.jpg" alt="Vitamin C front bottle" />
+              </button>
+              <button class="thumb" data-type="image" data-src="assets/images/vitc/2.jpg" aria-label="Vitamin C Serum view 2">
+                <img src="assets/images/vitc/2.jpg" alt="Vitamin C benefits" />
+              </button>
+              <button class="thumb" data-type="image" data-src="assets/images/vitc/3.jpg" aria-label="Vitamin C Serum view 3">
+                <img src="assets/images/vitc/3.jpg" alt="Vitamin C texture" />
+              </button>
+              <button class="thumb" data-type="image" data-src="assets/images/vitc/4.jpg" aria-label="Vitamin C Serum view 4">
+                <img src="assets/images/vitc/4.jpg" alt="Vitamin C usage" />
+              </button>
+              <button class="thumb thumb-video" data-type="video" data-src="https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-eu-west-1-prod/9dd94845-f5ab-49da-a084-c6c2c5121e77/default.jobtemplate.hls.m3u8" aria-label="Watch Vitamin C Serum product video">
+                <img src="assets/images/vitc/video-poster.jpg" alt="Vitamin C Serum product video" />
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-details">
+            <div class="product-top-meta">
+              <span class="skin-badge amber">Combination • Dry • Normal • Sensitive</span>
+            </div>
+
+            <h3>DermaViz 15% Vitamin C Face Serum for Brightening, Dark Spots &amp; Glow</h3>
+            <p class="product-lead">
+              Enhance skin radiance, fade stubborn dark spots &amp; hyperpigmentation, and support collagen production for smoother, firmer-looking skin.
+            </p>
+
+            <div class="price-box">
+              <p class="price-note"><strong>30 ml Pump Bottle</strong> • Ships from &amp; sold via Amazon.in • Check live pricing &amp; offers on Amazon</p>
+            </div>
+
+            <ul class="benefit-list">
+              <li><strong>Ethyl Ascorbic Acid (15% Vitamin C):</strong> Helps brighten dull-looking skin, supports reduction of uneven skin tone, and provides antioxidant care.</li>
+              <li><strong>Ideal For:</strong> Dull &amp; uneven skin tone, appearance of dark spots, tired-looking skin, and rough skin texture.</li>
+              <li><strong>Collagen &amp; Radiance Support:</strong> Improves skin firmness, smoothness, and natural glow for healthier-looking skin.</li>
+              <li><strong>Clean &amp; Unscented:</strong> Cruelty-free liquid serum without artificial fragrance, mineral oil, parabens, or sulfates.</li>
+            </ul>
+
+            <div class="spec-pills">
+              <span><strong>Key Active:</strong> Ethyl Ascorbic Acid</span>
+              <span><strong>Volume:</strong> 30 ml</span>
+              <span><strong>Origin:</strong> India</span>
+            </div>
+
+            <div class="product-actions">
+              <a
+                href="https://www.amazon.in/DERMAVIZ-Brightening-hyperpigmentation-production-smoother-looking/dp/B0HK47JP42"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-amber btn-lg"
+              >
+                Buy on Amazon →
+              </a>
+              <span class="stock-status">● In Stock • Ships from Amazon</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2: Niacinamide -->
+        <article class="product-showcase reverse" id="niacinamide">
+          <div class="product-gallery">
+            <div class="main-image-wrap nia-bg">
+              <img id="niaMainImg" src="assets/images/niacinamide/main.jpg" alt="DermaViz 10% Niacinamide + Zinc 2% Face Serum" />
+              <video id="niaVideo" class="product-video hidden" controls playsinline poster="assets/images/niacinamide/video-poster.jpg"></video>
+              <audio id="niaAudio" src="assets/audio/niacinamide-voiceover.m4a" preload="auto"></audio>
+            </div>
+            <div class="thumb-row" data-product="nia">
+              <button class="thumb active" data-type="image" data-src="assets/images/niacinamide/main.jpg" aria-label="Niacinamide Serum view 1">
+                <img src="assets/images/niacinamide/main.jpg" alt="Niacinamide front bottle" />
+              </button>
+              <button class="thumb" data-type="image" data-src="assets/images/niacinamide/2.jpg" aria-label="Niacinamide Serum view 2">
+                <img src="assets/images/niacinamide/2.jpg" alt="Niacinamide benefits" />
+              </button>
+              <button class="thumb" data-type="image" data-src="assets/images/niacinamide/3.jpg" aria-label="Niacinamide Serum view 3">
+                <img src="assets/images/niacinamide/3.jpg" alt="Niacinamide oil control" />
+              </button>
+              <button class="thumb" data-type="image" data-src="assets/images/niacinamide/4.jpg" aria-label="Niacinamide Serum view 4">
+                <img src="assets/images/niacinamide/4.jpg" alt="Niacinamide usage" />
+              </button>
+              <button class="thumb thumb-video" data-type="video" data-src="https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-eu-west-1-prod/1f9f98a6-c4f6-4295-bc9d-856f4399e638/default.jobtemplate.hls.m3u8" aria-label="Watch Niacinamide Serum product video">
+                <img src="assets/images/niacinamide/video-poster.jpg" alt="Niacinamide Serum product video" />
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-details">
+            <div class="product-top-meta">
+              <span class="skin-badge teal">Oily • Acne-Prone Skin</span>
+            </div>
+
+            <h3>DermaViz 10% Niacinamide Face Serum + Zinc 2% for Oily Skin</h3>
+            <p class="product-lead">
+              Daily facial care designed to control excess oil &amp; shine in 7 days, target acne and blemishes, and reduce acne marks with a non-comedogenic formula.
+            </p>
+
+            <div class="price-box">
+              <p class="price-note"><strong>30 ml Precision Dropper</strong> • Ships from &amp; sold via Amazon.in • Check live pricing &amp; offers on Amazon</p>
+            </div>
+
+            <ul class="benefit-list">
+              <li><strong>10% Niacinamide + Zinc PCA:</strong> Controls excess oil &amp; shine, refines enlarged pores, and calms visible redness.</li>
+              <li><strong>Skin Barrier &amp; Post-Acne Care:</strong> Strengthens the skin barrier, fades acne marks, and improves uneven texture.</li>
+              <li><strong>Fast-Absorbing &amp; Non-Sticky:</strong> Lightweight daily formula designed for oily, combination, and acne-prone skin.</li>
+              <li><strong>Non-Comedogenic &amp; Dermatologist Tested:</strong> Unscented serum free from artificial fragrance, mineral oil, parabens, and sulfates.</li>
+            </ul>
+
+            <div class="spec-pills">
+              <span><strong>Key Actives:</strong> Niacinamide + Zinc PCA</span>
+              <span><strong>Volume:</strong> 30 ml</span>
+              <span><strong>Origin:</strong> India</span>
+            </div>
+
+            <div class="product-actions">
+              <a
+                href="https://www.amazon.in/DERMAVIZ-Niacinamide-control-non-comedogenic-dermatologist/dp/B0HK47QYLZ"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-teal btn-lg"
+              >
+                Buy on Amazon →
+              </a>
+              <span class="stock-status">● In Stock • Ships from Amazon</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- AM / PM Routine Section -->
+    <section class="routine-section" id="routine">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-tag">Daily Regimen</span>
+          <h2>How to Layer Your DermaViz Routine</h2>
+          <p>Simple, effective morning and evening steps for maximum results without overwhelming your skin barrier.</p>
+        </div>
+
+        <div class="routine-grid">
+          <div class="routine-card am-card">
+            <div class="routine-time">☀ Morning (AM)</div>
+            <h3>Brighten &amp; Protect</h3>
+            <p class="routine-product-name">15% Vitamin C Face Serum</p>
+            <ol class="routine-steps">
+              <li>Cleanse your face gently and pat dry.</li>
+              <li>Apply 1–2 pumps of <strong>15% Vitamin C Serum</strong> across face, cheeks, forehead, chin, and neck.</li>
+              <li>Follow with moisturizer and broad-spectrum sunscreen during the day.</li>
+            </ol>
+          </div>
+
+          <div class="routine-card pm-card">
+            <div class="routine-time">☾ Evening (PM)</div>
+            <h3>Balance &amp; Clarify</h3>
+            <p class="routine-product-name">10% Niacinamide + Zinc 2% Serum</p>
+            <ol class="routine-steps">
+              <li>Wash away daily oil and buildup with a mild cleanser.</li>
+              <li>Apply 2–3 drops of <strong>10% Niacinamide + Zinc 2% Serum</strong> focusing on T-zone, cheeks, nose, and blemish-prone areas.</li>
+              <li>Seal in hydration with a lightweight, non-comedogenic moisturizer.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="compare-section" id="compare">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-tag">Side-by-Side</span>
+          <h2>Compare Formulations</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Specification</th>
+                <th>15% Vitamin C Face Serum</th>
+                <th>10% Niacinamide + Zinc 2% Serum</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Primary Active</strong></td>
+                <td>Ethyl Ascorbic Acid (Vitamin C 15%)</td>
+                <td>Niacinamide 10% + Zinc PCA (2%)</td>
+              </tr>
+              <tr>
+                <td><strong>Best For</strong></td>
+                <td>Brightening, Dark Spots, Hyperpigmentation, Collagen Support</td>
+                <td>Oil Control in 7 Days, Acne &amp; Blemishes, Enlarged Pores, Acne Marks</td>
+              </tr>
+              <tr>
+                <td><strong>Recommended Skin Types</strong></td>
+                <td>Combination, Dry, Normal, Sensitive, All Skin Types</td>
+                <td>Oily, Acne-Prone Skin</td>
+              </tr>
+              <tr>
+                <td><strong>Target Areas</strong></td>
+                <td>Face, Cheek, Chin, Forehead, Nose &amp; Neck</td>
+                <td>Face, Cheek, Chin, Forehead, Nose</td>
+              </tr>
+              <tr>
+                <td><strong>Net Volume</strong></td>
+                <td>30 ml</td>
+                <td>30 ml</td>
+              </tr>
+              <tr>
+                <td><strong>Free From</strong></td>
+                <td colspan="2" class="center-cell">Artificial Fragrance-Free • Paraben-Free • Sulphate-Free • Mineral Oil Free • Cruelty-Free</td>
+              </tr>
+              <tr>
+                <td><strong>Availability</strong></td>
+                <td>Available on Amazon.in</td>
+                <td>Available on Amazon.in</td>
+              </tr>
+              <tr>
+                <td><strong>Shop</strong></td>
+                <td><a href="https://www.amazon.in/DERMAVIZ-Brightening-hyperpigmentation-production-smoother-looking/dp/B0HK47JP42" target="_blank" rel="noopener noreferrer" class="table-link amber">Order Vitamin C →</a></td>
+                <td><a href="https://www.amazon.in/DERMAVIZ-Niacinamide-control-non-comedogenic-dermatologist/dp/B0HK47QYLZ" target="_blank" rel="noopener noreferrer" class="table-link teal">Order Niacinamide →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety & FAQ Section -->
+    <section class="safety-section" id="safety">
+      <div class="container safety-grid">
+        <div class="safety-box">
+          <span class="section-tag">Safety &amp; Care</span>
+          <h2>Important Usage Guidelines</h2>
+          <p>Your skin safety comes first. Please follow these precautions for both DermaViz serums:</p>
+          <ul class="safety-list">
+            <li><strong>For external use only.</strong></li>
+            <li><strong>Patch Test Advisory:</strong> Before first use, apply a small amount on inner arm and wait 24 hours.</li>
+            <li><strong>Avoid direct contact with eyes.</strong> Rinse thoroughly with water if contact occurs.</li>
+            <li>Do not apply on broken or irritated skin; discontinue use if irritation occurs.</li>
+            <li>Keep out of reach of children.</li>
+            <li>Store in a cool, dry place away from direct sunlight.</li>
+          </ul>
+        </div>
+
+        <div class="faq-box">
+          <span class="section-tag">Questions</span>
+          <h2>Frequently Asked Questions</h2>
+          <div class="accordion">
+            <div class="accordion-item">
+              <button class="accordion-trigger" aria-expanded="false">
+                <span>Are DermaViz serums free from fragrance and parabens?</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="accordion-content">
+                <p>Yes. Both the 15% Vitamin C Serum and 10% Niacinamide + Zinc 2% Serum are unscented and free from artificial fragrance, parabens, sulfates, and mineral oil, and are cruelty-free.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" aria-expanded="false">
+                <span>Can I use both serums in my daily routine?</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="accordion-content">
+                <p>Yes. Many customers use the 15% Vitamin C Serum in the morning for brightening and antioxidant support, and the 10% Niacinamide + Zinc 2% Serum in the evening (or morning &amp; evening for oily skin) to control excess oil and acne marks.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" aria-expanded="false">
+                <span>Where can I purchase authentic DermaViz products?</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="accordion-content">
+                <p>Our serums are officially fulfilled and shipped via Amazon.in (sold by ZEON HEALTHCARE). Click any "Buy on Amazon.in" button on this site to go directly to our verified listings.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" aria-expanded="false">
+                <span>How do I contact DermaViz customer support?</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="accordion-content">
+                <p>You can reach DermaViz Skin Care at <strong>support@dermaviz.com</strong> or call <strong>+91 96435 54561</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <img src="assets/images/dermaviz-logo.png" alt="DermaViz — Visible Skin Science" class="footer-logo-img" />
+        </div>
+        <p>Visible Skin Science. Clinical, clean facial serums crafted in India for brighter, clearer, balanced skin.</p>
+        <p class="footer-domain">Official Site: <strong>dermaviz.in</strong></p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="https://www.amazon.in/DERMAVIZ-Brightening-hyperpigmentation-production-smoother-looking/dp/B0HK47JP42" target="_blank" rel="noopener noreferrer">15% Vitamin C Face Serum (30 ml)</a></li>
+          <li><a href="https://www.amazon.in/DERMAVIZ-Niacinamide-control-non-comedogenic-dermatologist/dp/B0HK47QYLZ" target="_blank" rel="noopener noreferrer">10% Niacinamide + Zinc 2% (30 ml)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#finder">Skin Concern Finder</a></li>
+          <li><a href="#routine">AM / PM Routine</a></li>
+          <li><a href="#compare">Compare Serums</a></li>
+          <li><a href="#safety">Safety &amp; FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact &amp; Support</h4>
+        <ul>
+          <li><a href="mailto:support@dermaviz.com">support@dermaviz.com</a></li>
+          <li><a href="tel:+919643554561">+91 96435 54561</a></li>
+          <li>DermaViz Skin Care • India</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 DermaViz Skin Care (dermaviz.in). All rights reserved.</p>
+      <p>Country of Origin: India • Sold on Amazon.in</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+  <script src="script.js"></script>
 </body>
 </html>
